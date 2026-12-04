@@ -2,7 +2,7 @@
 name: sync2gitee
 on:
   workflow_run:
-    workflows: ["随机定时运行"]
+    #workflows: ["随机定时运行"]
     types:
       - completed
 
