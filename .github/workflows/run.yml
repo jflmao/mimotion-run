@@ -6,7 +6,7 @@ on:
   #pull_request:
   #  branches: [ master ]
   schedule:
-    - cron: '25 1,4,6,8,10,13,23 * * *'
+    - cron: '29 1,4,6,8,10,13,23 * * *'
   watch:
     types: started
   workflow_dispatch:
