@@ -1,0 +1,45 @@
+name: 刷步数-CF
+
+on:
+  #push:
+  #  branches: [ master ]
+  #pull_request:
+  #  branches: [ master ]
+  schedule:
+    #- cron: '26 1,4,6,8,10,13,23 * * *'
+    - cron: '26 7,9,11,13,15,17,19,20 * * *'
+      timezone: 'Asia/Shanghai'
+  watch:
+    types: started
+  workflow_dispatch:
+    inputs:
+      trigger_source:
+        description: '触发来源（Cloudflare 会自动填 cloudflare）'
+        required: false
+        default: 'manual'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout codes
+        uses: actions/checkout@v4
+      - name: Update system and install zsh
+        run: |
+          sudo -E apt-get -qq update
+          sudo -E apt-get install zsh -y
+          
+      - name: 初始化Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: 开始
+        env:
+          CONFIG: ${{ secrets.CONFIG }}
+          TRIGGER_EVENT: ${{ github.event_name }}
+          TRIGGER_ACTOR: ${{ github.actor }}
+          TRIGGER_SOURCE: ${{ github.event.inputs.trigger_source }}
+        run: |
+          pip install --upgrade pip
+          pip3 install requests
+          python3 main.py
