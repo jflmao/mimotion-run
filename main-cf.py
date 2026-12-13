@@ -242,8 +242,8 @@ class MiMotion():
             #     reg = re.search(r'\d{4}-\d{2}-\d{2} (\d{2}):\d{2}:\d{2}', r.text)
             #     hour = int(reg.group(1)) if reg else 12
             hour = datetime.now(ZoneInfo("Asia/Shanghai")).hour
-            min_ratio = int(hour) / 14
-            max_ratio = int(hour) / 13
+            min_ratio = int(hour) / 18
+            max_ratio = int(hour) / 17
             step_ratio = random.uniform(min_ratio, max_ratio)
         except Exception as e:
             print('[步数比例] 异常:', e)
