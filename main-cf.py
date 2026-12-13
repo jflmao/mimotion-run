@@ -1,5 +1,7 @@
 # -*- coding: utf8 -*-
-import requests, time, datetime, re, sys, os, json, random, math, traceback
+import requests, time, re, sys, os, json, random, math, traceback
+from datetime import datetime
+from zoneinfo import ZoneInfo
 global skey,sckey,base_url,req_url,corpid,corpsecret,agentid,touser,toparty,totag,open_get_weather,area,qweather
 
 class MiMotion():
@@ -230,17 +232,18 @@ class MiMotion():
         try:
             user = str(self.check_item.get("user"))
             password = str(self.check_item.get("password"))
-            hea = {'User-Agent': 'Mozilla/5.0'}
-            url = 'https://apps.game.qq.com/CommArticle/app/reg/gdate.php'  # 去空格
-            r = requests.get(url, headers=hea, timeout=10)
-            if r.status_code != 200:
-                print(f'[步数比例] 状态码={r.status_code} 响应={r.text}')
-                hour = 12  # 给个默认值
-            else:
-                reg = re.search(r'\d{4}-\d{2}-\d{2} (\d{2}):\d{2}:\d{2}', r.text)
-                hour = int(reg.group(1)) if reg else 12
-            min_ratio = int(hour) / 22
-            max_ratio = int(hour) / 21
+            # hea = {'User-Agent': 'Mozilla/5.0'}
+            # url = 'https://apps.game.qq.com/CommArticle/app/reg/gdate.php'  # 去空格
+            # r = requests.get(url, headers=hea, timeout=10)
+            # if r.status_code != 200:
+            #     print(f'[步数比例] 状态码={r.status_code} 响应={r.text}')
+            #     hour = 12  # 给个默认值
+            # else:
+            #     reg = re.search(r'\d{4}-\d{2}-\d{2} (\d{2}):\d{2}:\d{2}', r.text)
+            #     hour = int(reg.group(1)) if reg else 12
+            hour = datetime.now(ZoneInfo("Asia/Shanghai")).hour
+            min_ratio = int(hour) / 14
+            max_ratio = int(hour) / 13
             step_ratio = random.uniform(min_ratio, max_ratio)
         except Exception as e:
             print('[步数比例] 异常:', e)
